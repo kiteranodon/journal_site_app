@@ -1,13 +1,17 @@
 <?php
 use function Livewire\Volt\{state};
 use App\Models\Article;
+
 state(['article' => fn(Article $article) => $article]);
+
 $index = function () {
-    return redirect()->route('articles.index', $this->article);
+    return redirect()->route('articles.index');
 };
+
 $edit = function () {
     return redirect()->route('articles.edit', $this->article);
 };
+
 $destroy = function () {
     $this->article->delete();
     return redirect()->route('articles.index');
@@ -17,7 +21,7 @@ $destroy = function () {
 <div>
     <h1>論文詳細</h1>
 
-    <p>タイトル：{{ $article->title }}</>
+    <p>タイトル：{{ $article->title }}</p>
 
     <p>{!! nl2br($article->body) !!}</p>
 

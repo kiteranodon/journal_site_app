@@ -1,20 +1,27 @@
 <?php
 use function Livewire\Volt\{state, mount, rules};
 use App\Models\Article;
+
 state(['article', 'title', 'body']);
+
 mount(function (Article $article) {
     $this->article = $article;
     $this->title = $article->title;
     $this->body = $article->body;
 });
+
 rules([
     'title' => 'required|string|max:50',
     'body' => 'required|string|max:2000',
 ]);
+
 $update = function () {
-    $this->Validate();
-    $this->article->update($this->all());
-    return redirect()->route('articles.index', $this->article);
+    $this->validate();
+    $this->article->update([
+        'title' => $this->title,
+        'body' => $this->body,
+    ]);
+    return redirect()->route('articles.show', $this->article);
 };
 ?>
 
@@ -37,6 +44,6 @@ $update = function () {
             <br>
             <textarea wire:model="body" id="body"></textarea>
         </p>
-        <button type="submit" wire:click="articles.index">更新</button>
+        <button type="submit">更新</button>
     </form>
 </div>

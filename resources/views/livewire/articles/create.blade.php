@@ -1,18 +1,20 @@
 <?php
 use function Livewire\Volt\{state, rules};
 use App\Models\Article;
+
 state(['title', 'body']);
+
 rules([
-    'title' => 'required|string|max:40',
-    'body' => 'required|string|max:3000',
+    'title' => 'required|string|max:50',
+    'body' => 'required|string|max:2000',
 ]);
+
 $store = function () {
-    $this->Validate();
+    $this->validate();
     Article::create([
         'title' => $this->title,
         'body' => $this->body,
     ]);
-    // 一覧ページにリダイレクト
     return redirect()->route('articles.index');
 };
 ?>
@@ -34,9 +36,10 @@ $store = function () {
                 <span class="error">({{ $message }})</span>
             @enderror
             <br>
-            <textarea wire:model="body" id="body" id="body"></textarea>
+            <textarea wire:model="body" id="body"></textarea>
             <br>
             <button type="submit">投稿</button>
+        </p>
     </form>
 
 </div>

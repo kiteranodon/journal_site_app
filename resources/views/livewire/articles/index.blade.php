@@ -1,8 +1,9 @@
 <?php
 use function Livewire\Volt\{state};
 use App\Models\Article;
-// ルートモデルバインディング
+
 state(['articles' => fn() => Article::all()]);
+
 $create = function () {
     return redirect()->route('articles.create');
 };
